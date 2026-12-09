@@ -9,7 +9,7 @@ export type Profile = {
 export type LinkItem = {
   id: string;
   title: string;
-  description: string;
+  emoji: string;
   url: string;
 };
 
@@ -23,19 +23,19 @@ export const links: LinkItem[] = [
   {
     id: "github",
     title: "GitHub",
-    description: "github.com/username",
+    emoji: "💻",
     url: "https://github.com",
   },
   {
-    id: "linkedin",
-    title: "LinkedIn",
-    description: "linkedin.com/in/username",
-    url: "https://www.linkedin.com",
+    id: "youtube",
+    title: "YouTube",
+    emoji: "▶️",
+    url: "https://www.youtube.com/@Ugun2",
   },
   {
-    id: "blog",
-    title: "Blog",
-    description: "blog.example.com",
-    url: "https://example.com",
+    id: "email",
+    title: "Email",
+    emoji: "📧",
+    url: "mailto:wndbrjs33@gmail.com",
   },
 ];
