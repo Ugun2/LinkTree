@@ -1,5 +1,12 @@
 import type { LinkItem } from "@/data/profile";
+import EmailIcon from "./EmailIcon";
 import YouTubeIcon from "./YouTubeIcon";
+
+// 이모지 대신 직접 그린 아이콘을 쓰는 링크
+const customIcons: Record<string, () => JSX.Element> = {
+  youtube: YouTubeIcon,
+  email: EmailIcon,
+};
 
 type Props = {
   link: LinkItem;
@@ -8,6 +15,7 @@ type Props = {
 export default function LinkCard({ link }: Props) {
   // mailto: 링크는 새 탭 대신 메일 앱을 바로 엽니다.
   const isExternal = !link.url.startsWith("mailto:");
+  const CustomIcon = customIcons[link.id];
 
   return (
     <a
@@ -17,7 +25,7 @@ export default function LinkCard({ link }: Props) {
     >
       <p className="flex items-center gap-3 font-semibold">
         <span aria-hidden="true" className="flex items-center">
-          {link.id === "youtube" ? <YouTubeIcon /> : link.emoji}
+          {CustomIcon ? <CustomIcon /> : link.emoji}
         </span>
         {link.title}
       </p>
