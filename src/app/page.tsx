@@ -1,4 +1,4 @@
-import LinkCard from "@/components/LinkCard";
+import LinkList from "@/components/LinkList";
 import ProfileSection from "@/components/ProfileSection";
 import { links, profile } from "@/data/profile";
 
@@ -10,13 +10,7 @@ export default function Home() {
         <div className="md:w-2/5">
           <ProfileSection profile={profile} />
         </div>
-        <ul className="flex flex-col gap-4 md:w-3/5 md:gap-5">
-          {links.map((link) => (
-            <li key={link.id}>
-              <LinkCard link={link} />
-            </li>
-          ))}
-        </ul>
+        <LinkList links={links} />
       </div>
     </main>
   );
