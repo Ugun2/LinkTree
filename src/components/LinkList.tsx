@@ -1,28 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { LinkItem } from "@/data/profile";
 import LinkCard from "./LinkCard";
 
 type Props = {
   links: LinkItem[];
+  // 서버가 페이지를 만들 때 DB에서 미리 읽어 온 클릭 수
+  initialCounts: Record<string, number>;
 };
 
-export default function LinkList({ links }: Props) {
-  // 데이터를 받기 전에는 모두 0회로 보여 줍니다.
-  const [counts, setCounts] = useState<Record<string, number>>(() =>
-    Object.fromEntries(links.map((link) => [link.id, 0])),
-  );
-
-  // 페이지가 열리면 모든 링크의 클릭 수를 한 번에 가져옵니다.
-  useEffect(() => {
-    fetch("/api/clicks")
-      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-      .then((data: Record<string, number>) =>
-        setCounts((prev) => ({ ...prev, ...data })),
-      )
-      .catch((error) => console.error("클릭 수 조회 실패:", error));
-  }, []);
+export default function LinkList({ links, initialCounts }: Props) {
+  const [counts, setCounts] = useState(initialCounts);
 
   function handleClick(id: string) {
     // 화면 숫자는 바로 +1 하고, 서버에는 따로 기록 요청을 보냅니다.

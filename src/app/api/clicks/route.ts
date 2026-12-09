@@ -1,23 +1,13 @@
 import { NextResponse } from "next/server";
-import { links } from "@/data/profile";
-import { getClicksCollection } from "@/lib/mongodb";
+import { getClickCounts, getClicksCollection, linkIds } from "@/lib/mongodb";
 
 // 매 요청마다 DB에서 최신 값을 읽도록 캐시를 끕니다.
 export const dynamic = "force-dynamic";
 
-const linkIds = new Set(links.map((link) => link.id));
-
 // GET /api/clicks → 모든 링크의 클릭 수를 한 번에 반환 { github: 3, youtube: 0, ... }
 export async function GET() {
   try {
-    const clicks = await getClicksCollection();
-    const docs = await clicks.find({ _id: { $in: Array.from(linkIds) } }).toArray();
-
-    const counts: Record<string, number> = {};
-    for (const id of Array.from(linkIds)) counts[id] = 0;
-    for (const doc of docs) counts[doc._id] = doc.count;
-
-    return NextResponse.json(counts);
+    return NextResponse.json(await getClickCounts());
   } catch (error) {
     console.error("클릭 수 조회 실패:", error);
     return NextResponse.json({ error: "클릭 수를 불러오지 못했습니다." }, { status: 500 });
@@ -34,7 +24,7 @@ export async function POST(request: Request) {
   }
 
   // 등록된 링크만 집계해서 아무 값이나 DB에 쌓이지 않게 합니다.
-  if (typeof id !== "string" || !linkIds.has(id)) {
+  if (typeof id !== "string" || !linkIds.includes(id)) {
     return NextResponse.json({ error: "알 수 없는 링크입니다." }, { status: 400 });
   }
 

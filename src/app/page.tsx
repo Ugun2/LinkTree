@@ -1,8 +1,19 @@
 import LinkList from "@/components/LinkList";
 import ProfileSection from "@/components/ProfileSection";
 import { links, profile } from "@/data/profile";
+import { getClickCounts } from "@/lib/mongodb";
 
-export default function Home() {
+// 방문할 때마다 최신 클릭 수로 페이지를 새로 만듭니다.
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  // 서버에서 클릭 수를 미리 읽어 처음부터 실제 숫자가 담긴 화면을 보냅니다.
+  // DB에 문제가 있어도 페이지는 0회로 정상 표시되게 합니다.
+  const initialCounts = await getClickCounts().catch((error) => {
+    console.error("클릭 수 조회 실패:", error);
+    return {};
+  });
+
   return (
     <main className="flex min-h-screen items-center justify-center px-5 py-12 sm:px-10 md:px-16">
       {/* 모바일: 세로로 쌓기 / md 이상: 좌(프로필) · 우(링크) 배치 */}
@@ -10,7 +21,7 @@ export default function Home() {
         <div className="md:w-2/5">
           <ProfileSection profile={profile} />
         </div>
-        <LinkList links={links} />
+        <LinkList links={links} initialCounts={initialCounts} />
       </div>
     </main>
   );
