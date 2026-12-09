@@ -21,9 +21,9 @@ export default function LinkCard({ link }: Props) {
     <a
       href={link.url}
       {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
-      className="group flex items-center justify-between rounded-xl border border-neutral-300 px-5 py-4 transition hover:-translate-y-0.5 hover:border-neutral-500 hover:shadow-md dark:border-neutral-700 dark:hover:border-neutral-400"
+      className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.06] px-6 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_24px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.09] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_14px_28px_-12px_rgba(0,0,0,0.75)]"
     >
-      <p className="flex items-center gap-3 font-semibold">
+      <p className="flex items-center gap-4 font-medium tracking-tight text-white/90">
         <span aria-hidden="true" className="flex items-center">
           {CustomIcon ? <CustomIcon /> : link.emoji}
         </span>
@@ -31,7 +31,7 @@ export default function LinkCard({ link }: Props) {
       </p>
       <span
         aria-hidden="true"
-        className="text-neutral-400 transition group-hover:translate-x-1"
+        className="text-white/30 transition duration-300 group-hover:translate-x-0.5 group-hover:text-white/60"
       >
         →
       </span>

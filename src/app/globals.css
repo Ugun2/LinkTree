@@ -3,21 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #f5f5f4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: #08070b;
 }
 
 body {
+  min-height: 100vh;
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic",
+    system-ui, sans-serif;
+  /* 묵직한 밤하늘 톤 위에 위쪽은 은은한 금빛, 아래쪽은 깊은 보랏빛이 번지는 그라데이션 */
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(180, 140, 80, 0.22), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 100% 100%, rgba(76, 52, 120, 0.28), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 80%, rgba(30, 58, 95, 0.3), transparent 70%),
+    linear-gradient(160deg, #15121c 0%, #0b0a10 55%, #08070b 100%);
+  background-attachment: fixed;
 }
 
 @layer utilities {
