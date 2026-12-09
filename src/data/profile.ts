@@ -23,7 +23,7 @@ export const links: LinkItem[] = [
   {
     id: "github",
     title: "GitHub",
-    emoji: "💻",
+    emoji: "🐙",
     url: "https://github.com",
   },
   {
@@ -35,7 +35,7 @@ export const links: LinkItem[] = [
   {
     id: "email",
     title: "Email",
-    emoji: "📧",
+    emoji: "💌",
     url: "mailto:wndbrjs33@gmail.com",
   },
 ];
