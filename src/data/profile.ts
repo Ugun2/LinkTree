@@ -15,8 +15,8 @@ export type LinkItem = {
 
 export const profile: Profile = {
   name: "주유건",
-  bio: ["그는 전설이다.", "그는 신이다."],
-  imageUrl: "/profile-placeholder.svg",
+  bio: ["그는 전설이다.", "그는 신이다.", "지금은 성장중."],
+  imageUrl: "/profile.jpg",
 };
 
 export const links: LinkItem[] = [
